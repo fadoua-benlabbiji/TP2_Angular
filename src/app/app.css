@@ -1,0 +1,21 @@
+.container {
+  padding: 15px;
+  background-color: #dee7f8; /* fond global léger */
+  min-height: 100vh;
+}
+
+/* style carte */
+.card {
+  background-color: #ffffff;
+  padding: 10px;
+  margin-bottom: 20px; /* espace entre les div */
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e5e7eb;
+  transition: transform 0.2s ease;
+}
+
+/* petit effet au hover */
+.card:hover {
+  transform: translateY(-3px);
+}

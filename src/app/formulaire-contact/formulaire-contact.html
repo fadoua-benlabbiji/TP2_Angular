@@ -1,0 +1,86 @@
+<!-- formulaire-contact.html --> 
+<div class="card"> 
+  <h2>{{ titre }}</h2> 
+  <p>Version : {{ version }}</p> 
+  <p>Bonjour depuis le composant formulaire-contact!</p> 
+</div>  
+<!-- Partie A : Interpolation --> 
+<div class="card">
+      <h3>Interpolation</h3> 
+      <p>Bonjour {{ prenom }} !</p>
+      <p>Note sur 20 : {{ note }} / 20</p> 
+      <p>Prénom en majuscules : {{ prenom.toUpperCase() }}</p> 
+      <p>Réussite : {{ note >= 10 ? '✅ Admis' : '❌ Refusé' }}</p>
+      <p>Nombre de notes : {{ notes.length }}</p>
+      <p>Date : {{ dateAujourdhui }}</p> 
+    </div>
+<!-- Partie B : Property Binding --> 
+<div class="card">
+  <h3>Property Binding</h3>
+  <img [src]="imageUrl" [alt]="'Photo de ' + prenom" width="200">
+  <button [disabled]="!boutonActif">Bouton contrôlé</button> 
+  <p [style.fontSize.px]="tailleTexte"> 
+    Ce texte a une taille dynamique de {{ tailleTexte }}px 
+  </p>
+   <div [class]="classeCSS"> 
+      Bloc avec classe CSS dynamique : {{ classeCSS }} 
+   </div> 
+</div>
+<!-- Partie C : Event Binding --> 
+<div class="card"> 
+  <h3>Event Binding</h3> 
+ 
+  <!-- Compteur avec 3 boutons --> 
+  <button (click)="decrementer()">-</button> 
+  <span>  {{ compteur }}  </span> 
+  <button (click)="incrementer()">+</button> 
+  <button (click)="reinitialiser()">Reset</button> 
+ 
+  <!-- Passer un paramètre à la méthode --> 
+  <br><br> 
+  <button  class="btn-rouge"  (click)="changerCouleur('rouge')">Rouge</button> 
+  <button class="btn-bleu" (click)="changerCouleur('bleu')">Bleu</button> 
+  <button  class="btn-vert" (click)="changerCouleur('vert')">Vert</button> 
+  <p>Couleur choisie : {{ couleurBouton }}</p> 
+ 
+  <!-- Récupérer l'événement $event --> 
+  <input (keyup)="onFrappe($event)" placeholder="Tapez quelque chose..."> 
+  <p>Vous écrivez : {{ texteInput }}</p> 
+</div> 
+<!-- Partie D : Two-Way Binding --> 
+<div class="card">
+    <h3>Two-Way Binding — Aperçu en temps réel</h3> 
+    <input [(ngModel)]="nom" placeholder="Nom complet"> 
+    <input [(ngModel)]="email" type="email" placeholder="Adresse email"> 
+    <input [(ngModel)]="telephone" placeholder="Téléphone"> 
+    <input [(ngModel)]="age" type="number" placeholder="Âge"> 
+<!-- Aperçu en temps réel --> 
+    <div> 
+        <h4>Aperçu :</h4> 
+        <p><strong>{{ nom }}</strong></p> 
+        <p>{{ email }} | {{ telephone }}</p> 
+        <p>Age : {{ age }} ans</p> 
+        <!-- Bonus : afficher uniquement si nom rempli --> 
+        <p *ngIf="nom.length > 0"> 
+        Bonjour {{ nom }}, votre saisie est en cours ! 
+        </p> 
+    </div>  
+ <!-- formulaire-contact.component.html --> 
+<div> 
+  <h2>Ajouter un Contact</h2> 
+ 
+  <input [(ngModel)]="nom" placeholder="Nom complet *"> 
+  <input [(ngModel)]="email" type="email" placeholder="Email *"> 
+  <input [(ngModel)]="telephone" placeholder="Téléphone"> 
+ 
+  <!-- Aperçu conditionnel --> 
+  <div *ngIf="nom"> 
+    <strong>Aperçu :</strong> {{ nom }} — {{ email }} 
+  </div> 
+ 
+  <!-- Bouton déclenche sauvegarder() --> 
+  <button (click)="sauvegarder()"> 
+    ➕ Ajouter le contact 
+  </button> 
+</div>   
+</div>
